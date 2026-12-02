@@ -1,6 +1,6 @@
 # Salmonella AMR: resistome profiling and machine-learning prediction (One Health)
 
-**Status: work in progress. Data curation, validation, the feature table, the evaluation design, the rule-based baseline and the machine-learning comparison are done. Statistics, figures and the report are next.**
+**Status: work in progress. Data curation, validation, the feature table, the evaluation design, the rule-based baseline, the machine-learning comparison and the host statistics are done. Figures and the report are next.**
 
 ## Goal
 Compare a rule-based baseline (AMRFinderPlus genes and mutations) with machine-learning models for predicting antimicrobial resistance in *Salmonella enterica*, using public NCBI Pathogen Detection data, and test how well models trained on food, animal and environmental isolates transfer to human clinical isolates. Full plan: [`docs/00_project_charter.md`](docs/00_project_charter.md).
@@ -20,7 +20,8 @@ Our own AMRFinderPlus run (software 4.2.7, database 2026-10-29.1) on 300 isolate
 - On human clinical isolates the models missed resistance caused by genes that were rare or absent in the training isolates (for example blaCTX-M-15), which the rules cover through NCBI's catalog.
 - An unfair (random) split makes the models look nearly as good as the rules. Grouping by SNP cluster removes that illusion, which is why every reported result uses grouped, human-transfer or time splits.
 - Resistance can partly be predicted from co-occurring genes alone (shortcut test), but this did not help beat the rules.
-Details and caveats: `reports/ml_report.md` and `docs/feasibility_notes.md`.
+- Human clinical isolates are more often ampicillin-resistant than non-clinical isolates (47.8% vs 24.9%), and this is not explained by serotype. It is the one clear host signal, but it shrinks when only isolates from the same years are compared, and study cannot be separated from host (only 19 of 270 clinical isolates share a study with a non-clinical isolate). Tetracycline and ceftriaxone resistance show no clear difference.
+Details and caveats: `reports/ml_report.md`, `reports/host_analysis_report.md` and `docs/feasibility_notes.md`.
 
 ## Workflow
 ![Workflow](docs/workflow_rulegraph.svg)
@@ -36,6 +37,7 @@ Details and caveats: `reports/ml_report.md` and `docs/feasibility_notes.md`.
 | Rule-based baseline | `06_baseline_rules.py` | `reports/baseline_report.md` |
 | Fixed evaluation splits | `07_make_splits.py` | `data/processed/splits.tsv`, `reports/splits_report.md` |
 | Machine-learning models vs the baseline | `08_train_evaluate_models.py` | `reports/ml_report.md`, `data/processed/ml_metrics.tsv` |
+| Clinical vs non-clinical statistics | `09_host_contrasts.py` | `reports/host_analysis_report.md`, `data/processed/host_contrasts.tsv` |
 
 Downloading genomes and running AMRFinderPlus are separate, slower steps (`setup_wsl.sh`, `run_amrfinder_subset.sh`).
 

@@ -1,6 +1,6 @@
 # Rule-based baseline report
 
-Generated: 2026-11-23 09:54  
+Generated: 2026-12-02 10:55  
 Script: `workflow/scripts/06_baseline_rules.py`
 
 ## Method

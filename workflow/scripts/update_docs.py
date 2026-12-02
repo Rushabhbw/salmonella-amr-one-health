@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STEPS = ["00_log_data_provenance.py", "01_curate_metadata.py", "04_build_features.py", "07_make_splits.py"]
+STEPS = ["00_log_data_provenance.py", "01_curate_metadata.py", "04_build_features.py", "07_make_splits.py", "09_host_contrasts.py"]
 if Path("config/element_classes.tsv").exists():      # reference data made once by 05_map_elements_to_classes.py
     STEPS.append("06_baseline_rules.py")
 

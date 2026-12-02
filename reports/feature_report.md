@@ -1,6 +1,6 @@
 # Feature table report
 
-Generated: 2026-11-23 09:53  
+Generated: 2026-12-02 10:55  
 Script: `workflow/scripts/04_build_features.py`
 
 ## Rules

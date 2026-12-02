@@ -1,6 +1,6 @@
 # Evaluation splits report
 
-Generated: 2026-11-25 10:46  
+Generated: 2026-12-02 10:55  
 Script: `workflow/scripts/07_make_splits.py`  
 Seed 42; folds 5; time cutoff 2016. Only the primary dataset is split.
 

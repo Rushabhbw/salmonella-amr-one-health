@@ -29,6 +29,8 @@ TARGETS = [
     "data/processed/subset_300.tsv",
     "data/processed/splits.tsv",
     "reports/splits_report.md",
+    "data/processed/host_contrasts.tsv",
+    "reports/host_analysis_report.md",
 ]
 if os.path.exists(ELEMENT_CLASSES):
     TARGETS += ["data/processed/baseline_predictions.tsv", "reports/baseline_report.md",
@@ -100,6 +102,20 @@ rule splits:
         report="reports/splits_report.md",
     shell:
         "python workflow/scripts/07_make_splits.py --metadata {input} --out {output.table} --report {output.report}"
+
+
+rule host_contrasts:
+    """Clinical vs non-clinical: crude, serotype-adjusted and era-restricted contrasts, with a negative-control yardstick."""
+    input:
+        metadata="data/processed/metadata_curated.tsv",
+        features="data/processed/features_presence.tsv",
+    output:
+        contrasts="data/processed/host_contrasts.tsv",
+        controls="data/processed/host_negative_controls.tsv",
+        report="reports/host_analysis_report.md",
+    shell:
+        "python workflow/scripts/09_host_contrasts.py --metadata {input.metadata} --features {input.features} "
+        "--out-dir data/processed --report {output.report}"
 
 
 rule baseline:
